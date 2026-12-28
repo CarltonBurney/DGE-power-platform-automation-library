@@ -1,0 +1,8 @@
+[
+  {"domain":"expired.example.invalid","days_left":-1,"expiry":null},
+  {"domain":"critical.example.invalid","days_left":7,"expiry":null},
+  {"domain":"warning.example.invalid","days_left":30,"expiry":null},
+  {"domain":"info.example.invalid","days_left":60,"expiry":null},
+  {"domain":"ok.example.invalid","days_left":61,"expiry":null},
+  {"domain":"error.example.invalid","days_left":null,"expiry":null,"error":"Synthetic TLS connection failure"}
+]

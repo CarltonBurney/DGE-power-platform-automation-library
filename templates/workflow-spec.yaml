@@ -1,0 +1,16 @@
+id: EXAMPLE-00
+title: Example workflow
+status: planned
+business_objective: ""
+trigger: ""
+inputs: []
+outputs: []
+connectors: []
+authorization:
+  required_permissions: []
+  human_approval: false
+acceptance_tests: []
+failure_handling: []
+platforms:
+  n8n: planned
+  power_automate: planned

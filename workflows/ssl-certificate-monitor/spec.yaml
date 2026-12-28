@@ -1,0 +1,22 @@
+id: MSP-01
+title: SSL Certificate Monitor
+status: starter
+business_objective: Identify certificate renewal risks and surface monitoring failures.
+trigger: manual (demo); manual or scheduled (live)
+input: operator-configured domain allowlist or synthetic fixture records
+output: JSON report of counts, per-domain status and actionable alerts
+threshold_days:
+  critical: 7
+  warning: 30
+  info: 60
+authorization: monitor only domains explicitly approved by the operator
+external_writes: none
+acceptance:
+  - classify expired, critical, warning, info, ok, and error fixtures
+  - exact threshold boundaries are inclusive
+  - errors are visible and never counted as OK
+  - no external message is sent by default
+  - real probe uses validated TLS, not certificate trust bypasses
+platforms:
+  n8n: starter
+  power_automate: planned
