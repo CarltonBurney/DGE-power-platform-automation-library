@@ -14,7 +14,7 @@
 | MSP-08 | Client reporting | PSA API, Power BI | Planned |
 | MSP-09 | Staff training scheduling | Teams, Outlook, Planner | Planned |
 | MSP-10 | HR knowledge assistant | Copilot Studio, SharePoint | Planned |
-| SEC-01 | M365 tenant posture assessment | Microsoft Graph (read-only), Dataverse, Power BI | Planned |
+| SEC-01 | M365 tenant posture + AI readiness (two assessment tracks) | Microsoft Graph (read-only), Dataverse, Power BI, Copilot readiness, Purview | Build guide |
 | SEC-02 | Security remediation approvals | Approvals, Dataverse, audit | Planned |
 | SEC-03 | Manufacturing bid automation | AI Builder/OCR, SharePoint, review | Planned |
 | SEC-04 | Audit logging and exceptions | Dataverse, Teams, Power BI | Planned |
