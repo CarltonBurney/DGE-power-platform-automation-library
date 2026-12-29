@@ -16,6 +16,10 @@ The [n8n companion library](https://github.com/CarltonBurney/DGE-n8n-automation-
 
 The earlier [Power Platform Automation Framework](https://github.com/CarltonBurney/power-platform-automation-framework) remains the architecture reference.
 
+## ConnectWise Automate (MSP integration)
+
+[Manual inventory export and proposed API polling guide](workflows/ssl-certificate-monitor/connectwise-automate.md). Includes a synthetic CSV staging template and PAIOS integration guidance. Live ConnectWise API polling is not yet implemented or tested.
+
 ## PAIOS Workflow Assistant
 
 [Try the public companion](paios/README.md) to recreate or configure a workflow, diagnose errors, and translate business logic between n8n and Power Automate. Includes a portable JSON instruction profile and illustrative troubleshooting session. It is a human-guided prototype, not the private PAIOS core or a live agent.
