@@ -1,0 +1,74 @@
+[
+  {
+    "id": "POST-01",
+    "track": "posture",
+    "control": "Secure Score reviewed against tenant context",
+    "critical": false,
+    "status": "pass",
+    "evidence": "SYN-01",
+    "note": "Synthetic score reviewed; not a compliance certification."
+  },
+  {
+    "id": "POST-02",
+    "track": "posture",
+    "control": "Priority identities have verified MFA enforcement",
+    "critical": true,
+    "status": "fail",
+    "evidence": "SYN-02",
+    "note": "Synthetic exception: pilot administrator lacks confirmed enforcement."
+  },
+  {
+    "id": "POST-03",
+    "track": "posture",
+    "control": "Conditional Access coverage and exclusions reviewed",
+    "critical": true,
+    "status": "unknown",
+    "evidence": null,
+    "note": "Policy report not yet supplied."
+  },
+  {
+    "id": "POST-04",
+    "track": "posture",
+    "control": "Device compliance and mail protection reviewed",
+    "critical": false,
+    "status": "unknown",
+    "evidence": null,
+    "note": "Device and mail protection exports missing."
+  },
+  {
+    "id": "AI-01",
+    "track": "ai_readiness",
+    "control": "Pilot ownership and business goals documented",
+    "critical": false,
+    "status": "pass",
+    "evidence": "SYN-03",
+    "note": "Synthetic approved pilot charter."
+  },
+  {
+    "id": "AI-02",
+    "track": "ai_readiness",
+    "control": "Oversharing and sensitive content risks reviewed",
+    "critical": true,
+    "status": "fail",
+    "evidence": "SYN-04",
+    "note": "Synthetic broad sharing exposure requires owner review."
+  },
+  {
+    "id": "AI-03",
+    "track": "ai_readiness",
+    "control": "Licensing and app requirements verified",
+    "critical": false,
+    "status": "unknown",
+    "evidence": null,
+    "note": "No evidence for eligible pilot users."
+  },
+  {
+    "id": "AI-04",
+    "track": "ai_readiness",
+    "control": "AI usage rules, agent access and human approvals verified",
+    "critical": true,
+    "status": "unknown",
+    "evidence": null,
+    "note": "Governance evidence not provided."
+  }
+]
