@@ -1,0 +1,114 @@
+{
+  "id": "MSP-05",
+  "version": "0.1.0",
+  "title": "Password reset approval triage",
+  "status": "offline advisory starter",
+  "scope": "Evaluates synthetic password-reset cases and routes them to human review. Never resets an account.",
+  "input": {
+    "id": "unique non-empty string",
+    "fields": {
+      "scope": [
+        "authorized",
+        "unknown"
+      ],
+      "identity": [
+        "verified",
+        "failed",
+        "unknown"
+      ],
+      "privileged": [
+        "yes",
+        "no",
+        "unknown"
+      ],
+      "risk": [
+        "clear",
+        "elevated",
+        "unknown"
+      ],
+      "approval": [
+        "approved",
+        "pending",
+        "denied"
+      ]
+    }
+  },
+  "decision_policy": "first matching rule wins; all fields required and must match enumerated values; reject whole batch on malformed/duplicate ID; no external writes",
+  "rules": [
+    {
+      "when": {
+        "scope": "unknown"
+      },
+      "route": "HOLD_SCOPE",
+      "reason": "Account scope unconfirmed"
+    },
+    {
+      "when": {
+        "identity": "failed"
+      },
+      "route": "STOP_IDENTITY",
+      "reason": "Identity verification failed"
+    },
+    {
+      "when": {
+        "approval": "denied"
+      },
+      "route": "STOP_DENIED",
+      "reason": "Reset approval denied"
+    },
+    {
+      "when": {
+        "identity": "unknown"
+      },
+      "route": "HOLD_VERIFICATION",
+      "reason": "Use approved identity verification"
+    },
+    {
+      "when": {
+        "privileged": "unknown"
+      },
+      "route": "HOLD_EVIDENCE",
+      "reason": "Privilege status unconfirmed"
+    },
+    {
+      "when": {
+        "privileged": "yes"
+      },
+      "route": "REVIEW_PRIVILEGED",
+      "reason": "Privileged account requires separate procedure"
+    },
+    {
+      "when": {
+        "risk": "elevated"
+      },
+      "route": "REVIEW_SECURITY",
+      "reason": "Elevated reset risk"
+    },
+    {
+      "when": {
+        "risk": "unknown"
+      },
+      "route": "HOLD_EVIDENCE",
+      "reason": "Risk not evaluated"
+    },
+    {
+      "when": {
+        "approval": "pending"
+      },
+      "route": "HOLD_APPROVAL",
+      "reason": "Wait for approved review"
+    }
+  ],
+  "fallback": {
+    "route": "REFER_APPROVED_RESET_CHANNEL",
+    "reason": "Refer to authorized reset or self-service process, not automatic reset"
+  },
+  "output": [
+    "id",
+    "route",
+    "reason",
+    "external_writes"
+  ],
+  "external_writes": false,
+  "live_integration": "Use a customer's approved identity verification and account-recovery channel (e.g., authorized Microsoft Entra self-service password reset or another approved identity provider). The workflow receives reviewed evidence status only; a form checkbox or AI statement is not identity proof. No passwords, recovery codes, tokens, reset links, temporary credentials, API reset calls or MFA bypass. A real reset mechanism belongs in the authorized identity provider; privileged accounts follow a separate verified procedure."
+}

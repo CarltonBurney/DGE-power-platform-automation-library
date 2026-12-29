@@ -1,0 +1,40 @@
+{
+  "status": "designer build kit, not an import package",
+  "parse_schema": {
+    "type": "array",
+    "items": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "scope": {
+          "type": "string"
+        },
+        "impact": {
+          "type": "string"
+        },
+        "priority": {
+          "type": "string"
+        },
+        "category": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "scope",
+        "impact",
+        "priority",
+        "category"
+      ]
+    }
+  },
+  "valid_rows_filter": "and(not(empty(trim(coalesce(item()?['id'],'')))),contains(createArray('authorized','unknown'),coalesce(item()?['scope'],'')),contains(createArray('critical','normal','unknown'),coalesce(item()?['impact'],'')),contains(createArray('p1','p2','p3','p4'),coalesce(item()?['priority'],'')),contains(createArray('identity','network','application','other'),coalesce(item()?['category'],'')))",
+  "select": {
+    "id": "item()?['id']",
+    "route": "if(equals(item()?['scope'],'unknown'),'HOLD_SCOPE',if(equals(item()?['impact'],'critical'),'ESCALATE_URGENT',if(equals(item()?['priority'],'p1'),'ESCALATE_URGENT',if(equals(item()?['impact'],'unknown'),'HOLD_EVIDENCE',if(equals(item()?['category'],'identity'),'QUEUE_IDENTITY',if(equals(item()?['category'],'network'),'QUEUE_NETWORK',if(equals(item()?['category'],'application'),'QUEUE_APPLICATION','QUEUE_GENERAL')))))))",
+    "reason": "if(equals(item()?['scope'],'unknown'),'Client authorization unconfirmed',if(equals(item()?['impact'],'critical'),'Potential critical service impact',if(equals(item()?['priority'],'p1'),'Priority one requires urgent human review',if(equals(item()?['impact'],'unknown'),'Impact requires clarification',if(equals(item()?['category'],'identity'),'Identity support review',if(equals(item()?['category'],'network'),'Network support review',if(equals(item()?['category'],'application'),'Application support review','General support review')))))))",
+    "external_writes": false
+  }
+}

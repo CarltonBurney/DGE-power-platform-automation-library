@@ -1,0 +1,123 @@
+{
+  "rows": [
+    {
+      "id": "DEMO-SEC-02-01",
+      "scope": "unknown",
+      "evidence": "reviewed",
+      "risk": "low",
+      "approval": "approved",
+      "rollback": "documented",
+      "test_plan": "documented"
+    },
+    {
+      "id": "DEMO-SEC-02-02",
+      "scope": "authorized",
+      "evidence": "reviewed",
+      "risk": "low",
+      "approval": "denied",
+      "rollback": "documented",
+      "test_plan": "documented"
+    },
+    {
+      "id": "DEMO-SEC-02-03",
+      "scope": "authorized",
+      "evidence": "unknown",
+      "risk": "low",
+      "approval": "approved",
+      "rollback": "documented",
+      "test_plan": "documented"
+    },
+    {
+      "id": "DEMO-SEC-02-04",
+      "scope": "authorized",
+      "evidence": "reviewed",
+      "risk": "unknown",
+      "approval": "approved",
+      "rollback": "documented",
+      "test_plan": "documented"
+    },
+    {
+      "id": "DEMO-SEC-02-05",
+      "scope": "authorized",
+      "evidence": "reviewed",
+      "risk": "low",
+      "approval": "approved",
+      "rollback": "missing",
+      "test_plan": "documented"
+    },
+    {
+      "id": "DEMO-SEC-02-06",
+      "scope": "authorized",
+      "evidence": "reviewed",
+      "risk": "low",
+      "approval": "approved",
+      "rollback": "documented",
+      "test_plan": "missing"
+    },
+    {
+      "id": "DEMO-SEC-02-07",
+      "scope": "authorized",
+      "evidence": "reviewed",
+      "risk": "high",
+      "approval": "approved",
+      "rollback": "documented",
+      "test_plan": "documented"
+    },
+    {
+      "id": "DEMO-SEC-02-08",
+      "scope": "authorized",
+      "evidence": "reviewed",
+      "risk": "low",
+      "approval": "pending",
+      "rollback": "documented",
+      "test_plan": "documented"
+    },
+    {
+      "id": "DEMO-SEC-02-09",
+      "scope": "authorized",
+      "evidence": "reviewed",
+      "risk": "low",
+      "approval": "approved",
+      "rollback": "documented",
+      "test_plan": "documented"
+    }
+  ],
+  "expected": [
+    {
+      "id": "DEMO-SEC-02-01",
+      "route": "HOLD_SCOPE"
+    },
+    {
+      "id": "DEMO-SEC-02-02",
+      "route": "STOP_DENIED"
+    },
+    {
+      "id": "DEMO-SEC-02-03",
+      "route": "HOLD_EVIDENCE"
+    },
+    {
+      "id": "DEMO-SEC-02-04",
+      "route": "HOLD_EVIDENCE"
+    },
+    {
+      "id": "DEMO-SEC-02-05",
+      "route": "HOLD_PLAN"
+    },
+    {
+      "id": "DEMO-SEC-02-06",
+      "route": "HOLD_PLAN"
+    },
+    {
+      "id": "DEMO-SEC-02-07",
+      "route": "REVIEW_HIGH_RISK"
+    },
+    {
+      "id": "DEMO-SEC-02-08",
+      "route": "HOLD_APPROVAL"
+    },
+    {
+      "id": "DEMO-SEC-02-09",
+      "route": "PLAN_CHANGE_REVIEW"
+    }
+  ]
+}

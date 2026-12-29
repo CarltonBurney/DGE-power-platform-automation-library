@@ -1,0 +1,126 @@
+{
+  "rows": [
+    {
+      "id": "DEMO-MSP-05-01",
+      "scope": "unknown",
+      "identity": "verified",
+      "privileged": "no",
+      "risk": "clear",
+      "approval": "approved"
+    },
+    {
+      "id": "DEMO-MSP-05-02",
+      "scope": "authorized",
+      "identity": "failed",
+      "privileged": "no",
+      "risk": "clear",
+      "approval": "approved"
+    },
+    {
+      "id": "DEMO-MSP-05-03",
+      "scope": "authorized",
+      "identity": "verified",
+      "privileged": "no",
+      "risk": "clear",
+      "approval": "denied"
+    },
+    {
+      "id": "DEMO-MSP-05-04",
+      "scope": "authorized",
+      "identity": "unknown",
+      "privileged": "no",
+      "risk": "clear",
+      "approval": "approved"
+    },
+    {
+      "id": "DEMO-MSP-05-05",
+      "scope": "authorized",
+      "identity": "verified",
+      "privileged": "unknown",
+      "risk": "clear",
+      "approval": "approved"
+    },
+    {
+      "id": "DEMO-MSP-05-06",
+      "scope": "authorized",
+      "identity": "verified",
+      "privileged": "yes",
+      "risk": "clear",
+      "approval": "approved"
+    },
+    {
+      "id": "DEMO-MSP-05-07",
+      "scope": "authorized",
+      "identity": "verified",
+      "privileged": "no",
+      "risk": "elevated",
+      "approval": "approved"
+    },
+    {
+      "id": "DEMO-MSP-05-08",
+      "scope": "authorized",
+      "identity": "verified",
+      "privileged": "no",
+      "risk": "unknown",
+      "approval": "approved"
+    },
+    {
+      "id": "DEMO-MSP-05-09",
+      "scope": "authorized",
+      "identity": "verified",
+      "privileged": "no",
+      "risk": "clear",
+      "approval": "pending"
+    },
+    {
+      "id": "DEMO-MSP-05-10",
+      "scope": "authorized",
+      "identity": "verified",
+      "privileged": "no",
+      "risk": "clear",
+      "approval": "approved"
+    }
+  ],
+  "expected": [
+    {
+      "id": "DEMO-MSP-05-01",
+      "route": "HOLD_SCOPE"
+    },
+    {
+      "id": "DEMO-MSP-05-02",
+      "route": "STOP_IDENTITY"
+    },
+    {
+      "id": "DEMO-MSP-05-03",
+      "route": "STOP_DENIED"
+    },
+    {
+      "id": "DEMO-MSP-05-04",
+      "route": "HOLD_VERIFICATION"
+    },
+    {
+      "id": "DEMO-MSP-05-05",
+      "route": "HOLD_EVIDENCE"
+    },
+    {
+      "id": "DEMO-MSP-05-06",
+      "route": "REVIEW_PRIVILEGED"
+    },
+    {
+      "id": "DEMO-MSP-05-07",
+      "route": "REVIEW_SECURITY"
+    },
+    {
+      "id": "DEMO-MSP-05-08",
+      "route": "HOLD_EVIDENCE"
+    },
+    {
+      "id": "DEMO-MSP-05-09",
+      "route": "HOLD_APPROVAL"
+    },
+    {
+      "id": "DEMO-MSP-05-10",
+      "route": "REFER_APPROVED_RESET_CHANNEL"
+    }
+  ]
+}

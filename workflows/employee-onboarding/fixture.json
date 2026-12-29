@@ -1,0 +1,102 @@
+{
+  "rows": [
+    {
+      "id": "DEMO-MSP-04-01",
+      "scope": "unknown",
+      "hr_record": "verified",
+      "manager_approval": "approved",
+      "access_profile": "standard",
+      "privileged": "no"
+    },
+    {
+      "id": "DEMO-MSP-04-02",
+      "scope": "authorized",
+      "hr_record": "verified",
+      "manager_approval": "denied",
+      "access_profile": "standard",
+      "privileged": "no"
+    },
+    {
+      "id": "DEMO-MSP-04-03",
+      "scope": "authorized",
+      "hr_record": "unknown",
+      "manager_approval": "approved",
+      "access_profile": "standard",
+      "privileged": "no"
+    },
+    {
+      "id": "DEMO-MSP-04-04",
+      "scope": "authorized",
+      "hr_record": "verified",
+      "manager_approval": "pending",
+      "access_profile": "standard",
+      "privileged": "no"
+    },
+    {
+      "id": "DEMO-MSP-04-05",
+      "scope": "authorized",
+      "hr_record": "verified",
+      "manager_approval": "approved",
+      "access_profile": "standard",
+      "privileged": "unknown"
+    },
+    {
+      "id": "DEMO-MSP-04-06",
+      "scope": "authorized",
+      "hr_record": "verified",
+      "manager_approval": "approved",
+      "access_profile": "standard",
+      "privileged": "yes"
+    },
+    {
+      "id": "DEMO-MSP-04-07",
+      "scope": "authorized",
+      "hr_record": "verified",
+      "manager_approval": "approved",
+      "access_profile": "custom",
+      "privileged": "no"
+    },
+    {
+      "id": "DEMO-MSP-04-08",
+      "scope": "authorized",
+      "hr_record": "verified",
+      "manager_approval": "approved",
+      "access_profile": "standard",
+      "privileged": "no"
+    }
+  ],
+  "expected": [
+    {
+      "id": "DEMO-MSP-04-01",
+      "route": "HOLD_SCOPE"
+    },
+    {
+      "id": "DEMO-MSP-04-02",
+      "route": "STOP_DENIED"
+    },
+    {
+      "id": "DEMO-MSP-04-03",
+      "route": "HOLD_EVIDENCE"
+    },
+    {
+      "id": "DEMO-MSP-04-04",
+      "route": "HOLD_APPROVAL"
+    },
+    {
+      "id": "DEMO-MSP-04-05",
+      "route": "HOLD_EVIDENCE"
+    },
+    {
+      "id": "DEMO-MSP-04-06",
+      "route": "REVIEW_PRIVILEGED"
+    },
+    {
+      "id": "DEMO-MSP-04-07",
+      "route": "REVIEW_CUSTOM"
+    },
+    {
+      "id": "DEMO-MSP-04-08",
+      "route": "PLAN_STANDARD"
+    }
+  ]
+}

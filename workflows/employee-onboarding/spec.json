@@ -1,0 +1,98 @@
+{
+  "id": "MSP-04",
+  "version": "0.1.0",
+  "title": "Employee onboarding",
+  "status": "offline advisory starter",
+  "scope": "Evaluates only synthetic onboarding evidence. No provisioning or external writes.",
+  "input": {
+    "id": "unique non-empty string",
+    "fields": {
+      "scope": [
+        "authorized",
+        "unknown"
+      ],
+      "hr_record": [
+        "verified",
+        "unknown"
+      ],
+      "manager_approval": [
+        "approved",
+        "pending",
+        "denied"
+      ],
+      "access_profile": [
+        "standard",
+        "custom"
+      ],
+      "privileged": [
+        "yes",
+        "no",
+        "unknown"
+      ]
+    }
+  },
+  "decision_policy": "first matching rule wins; all fields required and must match enumerated values; reject whole batch on malformed/duplicate ID; no external writes",
+  "rules": [
+    {
+      "when": {
+        "scope": "unknown"
+      },
+      "route": "HOLD_SCOPE",
+      "reason": "Employer scope unconfirmed"
+    },
+    {
+      "when": {
+        "manager_approval": "denied"
+      },
+      "route": "STOP_DENIED",
+      "reason": "Manager approval denied"
+    },
+    {
+      "when": {
+        "hr_record": "unknown"
+      },
+      "route": "HOLD_EVIDENCE",
+      "reason": "HR record not verified"
+    },
+    {
+      "when": {
+        "manager_approval": "pending"
+      },
+      "route": "HOLD_APPROVAL",
+      "reason": "Wait for manager review"
+    },
+    {
+      "when": {
+        "privileged": "unknown"
+      },
+      "route": "HOLD_EVIDENCE",
+      "reason": "Privilege intent unconfirmed"
+    },
+    {
+      "when": {
+        "privileged": "yes"
+      },
+      "route": "REVIEW_PRIVILEGED",
+      "reason": "Privileged access requires security review"
+    },
+    {
+      "when": {
+        "access_profile": "custom"
+      },
+      "route": "REVIEW_CUSTOM",
+      "reason": "Custom role mapping requires human review"
+    }
+  ],
+  "fallback": {
+    "route": "PLAN_STANDARD",
+    "reason": "Prepare standard onboarding checklist for human review"
+  },
+  "output": [
+    "id",
+    "route",
+    "reason",
+    "external_writes"
+  ],
+  "external_writes": false,
+  "live_integration": "Stage a verified HR record and manager approval from a scoped HR system, a signed review record, or manual intake. Microsoft path: Entra identity, SharePoint/Dataverse and approvals; alternative path: approved identity provider and configurable private store. The demo creates no users, groups, mailboxes, licenses, passwords or privileged grants. A later provisioning adapter must independently verify approvals, separation of duties, unique identity, role mapping and rollback/disable policy."
+}

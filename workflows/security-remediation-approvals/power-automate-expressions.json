@@ -1,0 +1,48 @@
+{
+  "status": "designer build kit, not an import package",
+  "parse_schema": {
+    "type": "array",
+    "items": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "scope": {
+          "type": "string"
+        },
+        "evidence": {
+          "type": "string"
+        },
+        "risk": {
+          "type": "string"
+        },
+        "approval": {
+          "type": "string"
+        },
+        "rollback": {
+          "type": "string"
+        },
+        "test_plan": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "scope",
+        "evidence",
+        "risk",
+        "approval",
+        "rollback",
+        "test_plan"
+      ]
+    }
+  },
+  "valid_rows_filter": "and(not(empty(trim(coalesce(item()?['id'],'')))),contains(createArray('authorized','unknown'),coalesce(item()?['scope'],'')),contains(createArray('reviewed','unknown'),coalesce(item()?['evidence'],'')),contains(createArray('low','medium','high','unknown'),coalesce(item()?['risk'],'')),contains(createArray('approved','pending','denied'),coalesce(item()?['approval'],'')),contains(createArray('documented','missing'),coalesce(item()?['rollback'],'')),contains(createArray('documented','missing'),coalesce(item()?['test_plan'],'')))",
+  "select": {
+    "id": "item()?['id']",
+    "route": "if(equals(item()?['scope'],'unknown'),'HOLD_SCOPE',if(equals(item()?['approval'],'denied'),'STOP_DENIED',if(equals(item()?['evidence'],'unknown'),'HOLD_EVIDENCE',if(equals(item()?['risk'],'unknown'),'HOLD_EVIDENCE',if(equals(item()?['rollback'],'missing'),'HOLD_PLAN',if(equals(item()?['test_plan'],'missing'),'HOLD_PLAN',if(equals(item()?['risk'],'high'),'REVIEW_HIGH_RISK',if(equals(item()?['approval'],'pending'),'HOLD_APPROVAL','PLAN_CHANGE_REVIEW'))))))))",
+    "reason": "if(equals(item()?['scope'],'unknown'),'Tenant scope unconfirmed',if(equals(item()?['approval'],'denied'),'Change approval denied',if(equals(item()?['evidence'],'unknown'),'Finding evidence not reviewed',if(equals(item()?['risk'],'unknown'),'Change risk not assessed',if(equals(item()?['rollback'],'missing'),'Rollback plan required',if(equals(item()?['test_plan'],'missing'),'Validation plan required',if(equals(item()?['risk'],'high'),'High risk needs enhanced authorized review',if(equals(item()?['approval'],'pending'),'Wait for change approval','Prepare final human change review, not execution'))))))))",
+    "external_writes": false
+  }
+}

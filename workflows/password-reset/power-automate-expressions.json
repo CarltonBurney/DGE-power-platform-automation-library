@@ -1,0 +1,44 @@
+{
+  "status": "designer build kit, not an import package",
+  "parse_schema": {
+    "type": "array",
+    "items": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "scope": {
+          "type": "string"
+        },
+        "identity": {
+          "type": "string"
+        },
+        "privileged": {
+          "type": "string"
+        },
+        "risk": {
+          "type": "string"
+        },
+        "approval": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "scope",
+        "identity",
+        "privileged",
+        "risk",
+        "approval"
+      ]
+    }
+  },
+  "valid_rows_filter": "and(not(empty(trim(coalesce(item()?['id'],'')))),contains(createArray('authorized','unknown'),coalesce(item()?['scope'],'')),contains(createArray('verified','failed','unknown'),coalesce(item()?['identity'],'')),contains(createArray('yes','no','unknown'),coalesce(item()?['privileged'],'')),contains(createArray('clear','elevated','unknown'),coalesce(item()?['risk'],'')),contains(createArray('approved','pending','denied'),coalesce(item()?['approval'],'')))",
+  "select": {
+    "id": "item()?['id']",
+    "route": "if(equals(item()?['scope'],'unknown'),'HOLD_SCOPE',if(equals(item()?['identity'],'failed'),'STOP_IDENTITY',if(equals(item()?['approval'],'denied'),'STOP_DENIED',if(equals(item()?['identity'],'unknown'),'HOLD_VERIFICATION',if(equals(item()?['privileged'],'unknown'),'HOLD_EVIDENCE',if(equals(item()?['privileged'],'yes'),'REVIEW_PRIVILEGED',if(equals(item()?['risk'],'elevated'),'REVIEW_SECURITY',if(equals(item()?['risk'],'unknown'),'HOLD_EVIDENCE',if(equals(item()?['approval'],'pending'),'HOLD_APPROVAL','REFER_APPROVED_RESET_CHANNEL')))))))))",
+    "reason": "if(equals(item()?['scope'],'unknown'),'Account scope unconfirmed',if(equals(item()?['identity'],'failed'),'Identity verification failed',if(equals(item()?['approval'],'denied'),'Reset approval denied',if(equals(item()?['identity'],'unknown'),'Use approved identity verification',if(equals(item()?['privileged'],'unknown'),'Privilege status unconfirmed',if(equals(item()?['privileged'],'yes'),'Privileged account requires separate procedure',if(equals(item()?['risk'],'elevated'),'Elevated reset risk',if(equals(item()?['risk'],'unknown'),'Risk not evaluated',if(equals(item()?['approval'],'pending'),'Wait for approved review','Refer to authorized reset or self-service process, not automatic reset')))))))))",
+    "external_writes": false
+  }
+}

@@ -1,0 +1,97 @@
+{
+  "id": "MSP-02",
+  "version": "0.1.0",
+  "title": "ConnectWise ticket triage",
+  "status": "offline advisory starter",
+  "scope": "Routes sanitized synthetic tickets for human review; never interprets customer text as instructions.",
+  "input": {
+    "id": "unique non-empty string",
+    "fields": {
+      "scope": [
+        "authorized",
+        "unknown"
+      ],
+      "impact": [
+        "critical",
+        "normal",
+        "unknown"
+      ],
+      "priority": [
+        "p1",
+        "p2",
+        "p3",
+        "p4"
+      ],
+      "category": [
+        "identity",
+        "network",
+        "application",
+        "other"
+      ]
+    }
+  },
+  "decision_policy": "first matching rule wins; all fields required and must match enumerated values; reject whole batch on malformed/duplicate ID; no external writes",
+  "rules": [
+    {
+      "when": {
+        "scope": "unknown"
+      },
+      "route": "HOLD_SCOPE",
+      "reason": "Client authorization unconfirmed"
+    },
+    {
+      "when": {
+        "impact": "critical"
+      },
+      "route": "ESCALATE_URGENT",
+      "reason": "Potential critical service impact"
+    },
+    {
+      "when": {
+        "priority": "p1"
+      },
+      "route": "ESCALATE_URGENT",
+      "reason": "Priority one requires urgent human review"
+    },
+    {
+      "when": {
+        "impact": "unknown"
+      },
+      "route": "HOLD_EVIDENCE",
+      "reason": "Impact requires clarification"
+    },
+    {
+      "when": {
+        "category": "identity"
+      },
+      "route": "QUEUE_IDENTITY",
+      "reason": "Identity support review"
+    },
+    {
+      "when": {
+        "category": "network"
+      },
+      "route": "QUEUE_NETWORK",
+      "reason": "Network support review"
+    },
+    {
+      "when": {
+        "category": "application"
+      },
+      "route": "QUEUE_APPLICATION",
+      "reason": "Application support review"
+    }
+  ],
+  "fallback": {
+    "route": "QUEUE_GENERAL",
+    "reason": "General support review"
+  },
+  "output": [
+    "id",
+    "route",
+    "reason",
+    "external_writes"
+  ],
+  "external_writes": false,
+  "live_integration": "Use the customer's authorized ConnectWise PSA ticket inventory, not ConnectWise Automate device inventory, for ticket intake; verify PSA API documentation, tenant credentials, queue mappings and current plan. A read-only connector can stage sanitized ticket IDs, client scope, declared impact, priority, and category. Use Automate only as optional authorized asset context. Do not create/update/close tickets or send messages from this demo. An approved future write adapter must verify tenant ownership, queue mappings, duplicate events and human approval."
+}

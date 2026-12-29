@@ -1,0 +1,110 @@
+{
+  "id": "SEC-02",
+  "version": "0.1.0",
+  "title": "Security remediation approvals",
+  "status": "offline advisory starter",
+  "scope": "Produces a review decision for a synthetic security change request. No remediation actions.",
+  "input": {
+    "id": "unique non-empty string",
+    "fields": {
+      "scope": [
+        "authorized",
+        "unknown"
+      ],
+      "evidence": [
+        "reviewed",
+        "unknown"
+      ],
+      "risk": [
+        "low",
+        "medium",
+        "high",
+        "unknown"
+      ],
+      "approval": [
+        "approved",
+        "pending",
+        "denied"
+      ],
+      "rollback": [
+        "documented",
+        "missing"
+      ],
+      "test_plan": [
+        "documented",
+        "missing"
+      ]
+    }
+  },
+  "decision_policy": "first matching rule wins; all fields required and must match enumerated values; reject whole batch on malformed/duplicate ID; no external writes",
+  "rules": [
+    {
+      "when": {
+        "scope": "unknown"
+      },
+      "route": "HOLD_SCOPE",
+      "reason": "Tenant scope unconfirmed"
+    },
+    {
+      "when": {
+        "approval": "denied"
+      },
+      "route": "STOP_DENIED",
+      "reason": "Change approval denied"
+    },
+    {
+      "when": {
+        "evidence": "unknown"
+      },
+      "route": "HOLD_EVIDENCE",
+      "reason": "Finding evidence not reviewed"
+    },
+    {
+      "when": {
+        "risk": "unknown"
+      },
+      "route": "HOLD_EVIDENCE",
+      "reason": "Change risk not assessed"
+    },
+    {
+      "when": {
+        "rollback": "missing"
+      },
+      "route": "HOLD_PLAN",
+      "reason": "Rollback plan required"
+    },
+    {
+      "when": {
+        "test_plan": "missing"
+      },
+      "route": "HOLD_PLAN",
+      "reason": "Validation plan required"
+    },
+    {
+      "when": {
+        "risk": "high"
+      },
+      "route": "REVIEW_HIGH_RISK",
+      "reason": "High risk needs enhanced authorized review"
+    },
+    {
+      "when": {
+        "approval": "pending"
+      },
+      "route": "HOLD_APPROVAL",
+      "reason": "Wait for change approval"
+    }
+  ],
+  "fallback": {
+    "route": "PLAN_CHANGE_REVIEW",
+    "reason": "Prepare final human change review, not execution"
+  },
+  "output": [
+    "id",
+    "route",
+    "reason",
+    "external_writes"
+  ],
+  "external_writes": false,
+  "live_integration": "Use reviewed SEC-01 posture findings or another authorized finding register, and store evidence references privately. Power Automate Approvals and Dataverse are optional Microsoft integrations; n8n may use an approved review service and private store. Do not execute remediation, change Conditional Access, change firewall/policy or deem risk accepted. A future executor must recheck authenticated approver, exact action, scope, expiry, rollback and change window, with separate authorization and audit."
+}

@@ -1,0 +1,44 @@
+{
+  "status": "designer build kit, not an import package",
+  "parse_schema": {
+    "type": "array",
+    "items": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "scope": {
+          "type": "string"
+        },
+        "hr_record": {
+          "type": "string"
+        },
+        "manager_approval": {
+          "type": "string"
+        },
+        "access_profile": {
+          "type": "string"
+        },
+        "privileged": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "scope",
+        "hr_record",
+        "manager_approval",
+        "access_profile",
+        "privileged"
+      ]
+    }
+  },
+  "valid_rows_filter": "and(not(empty(trim(coalesce(item()?['id'],'')))),contains(createArray('authorized','unknown'),coalesce(item()?['scope'],'')),contains(createArray('verified','unknown'),coalesce(item()?['hr_record'],'')),contains(createArray('approved','pending','denied'),coalesce(item()?['manager_approval'],'')),contains(createArray('standard','custom'),coalesce(item()?['access_profile'],'')),contains(createArray('yes','no','unknown'),coalesce(item()?['privileged'],'')))",
+  "select": {
+    "id": "item()?['id']",
+    "route": "if(equals(item()?['scope'],'unknown'),'HOLD_SCOPE',if(equals(item()?['manager_approval'],'denied'),'STOP_DENIED',if(equals(item()?['hr_record'],'unknown'),'HOLD_EVIDENCE',if(equals(item()?['manager_approval'],'pending'),'HOLD_APPROVAL',if(equals(item()?['privileged'],'unknown'),'HOLD_EVIDENCE',if(equals(item()?['privileged'],'yes'),'REVIEW_PRIVILEGED',if(equals(item()?['access_profile'],'custom'),'REVIEW_CUSTOM','PLAN_STANDARD')))))))",
+    "reason": "if(equals(item()?['scope'],'unknown'),'Employer scope unconfirmed',if(equals(item()?['manager_approval'],'denied'),'Manager approval denied',if(equals(item()?['hr_record'],'unknown'),'HR record not verified',if(equals(item()?['manager_approval'],'pending'),'Wait for manager review',if(equals(item()?['privileged'],'unknown'),'Privilege intent unconfirmed',if(equals(item()?['privileged'],'yes'),'Privileged access requires security review',if(equals(item()?['access_profile'],'custom'),'Custom role mapping requires human review','Prepare standard onboarding checklist for human review')))))))",
+    "external_writes": false
+  }
+}

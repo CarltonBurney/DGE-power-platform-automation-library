@@ -13,7 +13,7 @@ A configurable portfolio of planned Power Automate solutions, Power Platform int
 | [Portfolio catalog](docs/catalog.md) | 24 candidate workflows, including MSP-01 |
 | [Publication standard](docs/release-standard.md) | Defined |
 
-The [n8n companion library](https://github.com/CarltonBurney/DGE-n8n-automation-library) shares the same workflow IDs, business specifications, test cases and output contracts. Both libraries are independently deployable and do not depend on PAIOS core internals.
+The [n8n companion library](https://github.com/CarltonBurney/DGE-n8n-automation-library) shares the same workflow IDs, business specifications, test cases and output contracts. Both libraries are independently structured and do not depend on PAIOS core internals; runtime deployment requires validation.
 
 The earlier [Power Platform Automation Framework](https://github.com/CarltonBurney/power-platform-automation-framework) remains the architecture reference.
 
@@ -24,6 +24,15 @@ The earlier [Power Platform Automation Framework](https://github.com/CarltonBurn
 ## Repeatable Microsoft assessment dashboard
 
 [Power BI reporting starter](workflows/m365-tenant-posture/power-bi/README.md) includes reusable model expressions, synthetic history and report layout with repeat assessment support. Native Power BI report creation and validation remain pending.
+
+## New advisory workflow starters
+
+- [MSP-02 — ConnectWise ticket triage](workflows/connectwise-ticket-triage/README.md): Power Automate build guide and expressions; native solution export pending.
+- [MSP-04 — Employee onboarding](workflows/employee-onboarding/README.md): Power Automate build guide and expressions; native solution export pending.
+- [SEC-02 — Security remediation approvals](workflows/security-remediation-approvals/README.md): Power Automate build guide and expressions; native solution export pending.
+- [MSP-05 — Password reset approval triage](workflows/password-reset/README.md): Power Automate build guide and expressions; native solution export pending.
+
+All four share matching specs and fixtures with the companion repository. No live system changes or authenticated integration are included.
 
 ## PAIOS Workflow Assistant
 
