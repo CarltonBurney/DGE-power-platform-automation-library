@@ -1,0 +1,5 @@
+client_id,location_id,asset_id,tls_hostname,port,approved,enabled
+DEMO-01,SITE-01,ASSET-101,portal.example.invalid,443,true,true
+DEMO-01,SITE-01,ASSET-102,vpn.example.invalid,443,true,true
+DEMO-02,SITE-02,ASSET-201,mail.example.invalid,443,false,true
+DEMO-02,SITE-02,ASSET-202,old.example.invalid,443,true,false
