@@ -1,0 +1,31 @@
+// Create each measure separately on the Assessments table.
+// All counts respect the current filter context.
+Control Rows = COUNTROWS(Assessments)
+
+Passed = COALESCE(CALCULATE([Control Rows], Assessments[status] = "pass"), 0)
+
+Failed = COALESCE(CALCULATE([Control Rows], Assessments[status] = "fail"), 0)
+
+Unknown = COALESCE(CALCULATE([Control Rows], Assessments[status] = "unknown"), 0)
+
+Not Applicable = COALESCE(CALCULATE([Control Rows], Assessments[status] = "not_applicable"), 0)
+
+Evidence Coverage = DIVIDE([Passed] + [Failed], [Control Rows] - [Not Applicable])
+
+Pass Rate Among Reviewed = DIVIDE([Passed], [Passed] + [Failed])
+
+Critical Blockers = COALESCE(CALCULATE([Control Rows], Assessments[critical] = TRUE(), Assessments[status] IN {"fail","unknown"}),0)
+
+// Summary-only page: tenant/run slicers, no evidence-status or control filters.
+// Remove the finding-specific filters to avoid a falsely clear pilot decision.
+Pilot Recommendation =
+VAR OneScope = HASONEVALUE(Assessments[tenant_id]) && HASONEVALUE(Assessments[run_id])
+VAR Blockers =
+    CALCULATE([Critical Blockers], REMOVEFILTERS(Assessments[status], Assessments[critical], Assessments[track], Assessments[control_id], Assessments[control], Assessments[evidence_ref], Assessments[note]))
+VAR RunRows =
+    CALCULATE([Control Rows], REMOVEFILTERS(Assessments[status], Assessments[critical], Assessments[track], Assessments[control_id], Assessments[control], Assessments[evidence_ref], Assessments[note]))
+VAR Version = SELECTEDVALUE(Assessments[policy_version])
+RETURN
+    IF(NOT OneScope, "SELECT ONE TENANT AND RUN",
+       IF(Version <> "DGE-DEMO-0.1" || RunRows <> 8, "HOLD — VALIDATE CONTROL SET",
+          IF(Blockers > 0, "HOLD", "HUMAN REVIEW REQUIRED")))
