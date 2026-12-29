@@ -36,6 +36,10 @@ No email, ticket, or notification is sent by the demo.
 - Optionally add Teams or email notifications after a reviewed alerts filter. Deduplicate notifications before turning them on.
 - The probe's verified TLS handshake can fail for expired/untrusted certificates; report that as ERROR, never as OK.
 
+## ConnectWise Automate inventory
+
+See the [manual bulk-load and proposed API integration guide](connectwise-automate.md) for authorized endpoint extraction, staging, review, and per-client allowlists. The present probe does not automatically import inventory or poll ConnectWise APIs.
+
 ## Acceptance
 
 Use the shared specification, six sample records, threshold boundary tests and connector-error test. Expected report contract: generated_at, total, counts, alerts and results. Credentials and real customer records must remain outside the repository.
