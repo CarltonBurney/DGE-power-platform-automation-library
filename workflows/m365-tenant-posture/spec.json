@@ -1,0 +1,33 @@
+{
+  "id": "SEC-01",
+  "title": "M365 tenant posture and AI readiness assessment",
+  "status": "build guide and synthetic fixture; no live tenant access",
+  "tracks": [
+    "SEC-01A: tenant posture",
+    "SEC-01B: AI readiness"
+  ],
+  "mode": "read-only advisory",
+  "allowed_statuses": [
+    "pass",
+    "fail",
+    "unknown",
+    "not_applicable"
+  ],
+  "rules": [
+    "Use only scoped and authorized tenant evidence",
+    "Pass/fail requires reviewed evidence reference; missing/partial/unauthorized evidence is unknown",
+    "Not applicable requires reviewer rationale",
+    "Critical fail or unknown blocks pilot recommendation; no automatic approval",
+    "No live changes; no sharing or identity mutations",
+    "Store each tenant separately; do not publish sensitive evidence"
+  ],
+  "expected_demo": {
+    "total": 8,
+    "pass": 2,
+    "fail": 2,
+    "unknown": 4,
+    "not_applicable": 0,
+    "critical_fail_or_unknown": 4,
+    "pilot_recommendation": "HOLD"
+  }
+}
