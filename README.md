@@ -9,6 +9,7 @@ A configurable portfolio of planned Power Automate solutions, Power Platform int
 | Project | Status |
 |---|---|
 | [MSP-01: SSL certificate monitor](workflows/ssl-certificate-monitor/README.md) | Build guide, shared specification and synthetic fixture; not yet exported or tested in Power Automate |
+| [SEC-01: M365 tenant posture and AI readiness](workflows/m365-tenant-posture/README.md) | Build guide, authorization checklist, control matrix and synthetic fixture; live testing pending |
 | [Portfolio catalog](docs/catalog.md) | 24 candidate workflows, including MSP-01 |
 | [Publication standard](docs/release-standard.md) | Defined |
 
@@ -19,6 +20,10 @@ The earlier [Power Platform Automation Framework](https://github.com/CarltonBurn
 ## ConnectWise Automate (MSP integration)
 
 [Manual inventory export and proposed API polling guide](workflows/ssl-certificate-monitor/connectwise-automate.md). Includes a synthetic CSV staging template and PAIOS integration guidance. Live ConnectWise API polling is not yet implemented or tested.
+
+## Repeatable Microsoft assessment dashboard
+
+[Power BI reporting starter](workflows/m365-tenant-posture/power-bi/README.md) includes reusable model expressions, synthetic history and report layout with repeat assessment support. Native Power BI report creation and validation remain pending.
 
 ## PAIOS Workflow Assistant
 
